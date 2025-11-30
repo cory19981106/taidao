@@ -53,7 +53,7 @@
         .hero-section {
             height: 100vh; width: 100%;
             background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.5)), 
-                        url('hero.jpg') center/cover fixed; /* 讀取 hero.jpg */
+                        url('hero.jpg') center/cover fixed; 
             background-color: #333; 
             display: flex; flex-direction: column; justify-content: center; align-items: center; 
             text-align: center; color: white; border-bottom: 4px solid var(--temple-gold);
@@ -65,7 +65,7 @@
             cursor: pointer; transition: 0.3s; letter-spacing: 3px; font-size: 1.1rem; margin-top: 25px;
         }
 
-        /* 服務卡片 (微調高度比例) */
+        /* 服務卡片 */
         .services-section { padding: 60px 20px; display: flex; justify-content: center; gap: 25px; flex-wrap: wrap; }
         .service-card {
             background: #fff; width: 300px; height: 380px; border-radius: 12px; overflow: hidden;
@@ -73,7 +73,7 @@
             box-shadow: 0 10px 20px rgba(0,0,0,0.1); cursor: pointer; transition: 0.4s;
         }
         .service-card:hover { transform: translateY(-8px); border-color: var(--temple-gold); }
-        .card-img { height: 50%; background-size: cover; background-position: center; border-bottom: 1px solid var(--temple-gold); } /* 改為 50% */
+        .card-img { height: 50%; background-size: cover; background-position: center; border-bottom: 1px solid var(--temple-gold); }
         .card-content { padding: 20px; text-align: center; height: 50%; display: flex; flex-direction: column; justify-content: center; }
 
         /* 內頁通用 */
@@ -113,7 +113,7 @@
         @keyframes smokeRise { 0% { transform: translateY(0) scale(1); opacity: 0; } 30% { opacity: 0.6; } 100% { transform: translateY(-80px) scale(3); opacity: 0; } }
         @keyframes bowAction { 0%, 100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(25px) rotateX(25deg); } }
 
-        /* 點燈 & 表單 */
+        /* 捐贈 & 表單 */
         .bank-info-card { background-color: var(--temple-yellow); border: 2px solid var(--temple-gold); border-radius: 8px; padding: 20px; margin-bottom: 30px; text-align: center; }
         .bank-number { font-size: 1.5rem; font-weight: bold; color: var(--temple-red); background: #fff; padding: 5px 15px; border-radius: 4px; display: inline-block; margin: 10px 0;}
         .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
@@ -124,7 +124,6 @@
 
         /* 擲筊 */
         .cast-area { text-align: center; padding: 10px 0; }
-        /* 擲筊專用小神像 (圓形) */
         .cast-god-img {
             width: 150px; height: 150px; object-fit: cover;
             border-radius: 50%; border: 4px solid var(--temple-gold);
@@ -184,7 +183,7 @@
         <div class="logo" onclick="switchPage('home')">太道宮 <span>TAIDAO</span></div>
         <div class="nav-links">
             <div class="nav-item" onclick="switchPage('worship')">線上參拜</div>
-            <div class="nav-item" onclick="switchPage('light')">點燈</div>
+            <div class="nav-item" onclick="switchPage('donate')">香油錢</div>
             <div class="nav-item" onclick="switchPage('cast')">擲筊</div>
         </div>
     </nav>
@@ -200,9 +199,9 @@
                 <div class="card-img" style="background-image: url('card_worship.jpg');"></div>
                 <div class="card-content"><h3>線上參拜</h3><p>五爐巡禮 · 誠心禮敬</p></div>
             </div>
-            <div class="service-card" onclick="switchPage('light')">
+            <div class="service-card" onclick="switchPage('donate')">
                 <div class="card-img" style="background-image: url('card_light.jpg');"></div>
-                <div class="card-content"><h3>祈福點燈</h3><p>光明燈 · 匯款便利</p></div>
+                <div class="card-content"><h3>香油錢捐贈</h3><p>隨喜功德 · 廣種福田</p></div>
             </div>
             <div class="service-card" onclick="switchPage('cast')">
                 <div class="card-img" style="background-image: url('card_cast.jpg');"></div>
@@ -251,26 +250,26 @@
         <div style="text-align:center; margin-bottom:30px;"><a href="#" onclick="switchPage('home')" style="color:var(--wood-light)">← 返回首頁</a></div>
     </div>
 
-    <div id="light-page" class="page-container">
+    <div id="donate-page" class="page-container">
         <div class="inner-container">
-            <div class="page-header"><h2>線上點燈報名</h2><p>Lighting Offering</p></div>
+            <div class="page-header"><h2>線上香油錢捐贈</h2><p>Incense Oil Donation</p></div>
+
             <div class="bank-info-card">
                 <h4>🏦 匯款帳號資訊</h4>
                 <p style="margin:5px 0">銀行代碼：<strong>822 (中國信託)</strong></p>
                 <div class="bank-number">1234-5678-9012</div> <p style="font-size:0.85rem; margin-top:10px; color:#d84315;">*請先完成匯款，按下送出將自動開啟 Email</p>
             </div>
-            <form onsubmit="handleLightEmail(event)">
-                <label>選擇燈種</label>
-                <select id="lampType">
-                    <option value="光明燈|500">光明燈 (元辰光彩) $500</option>
-                    <option value="安太歲|600">安太歲 (消災解厄) $600</option>
-                    <option value="財神燈|800">財神燈 (財源廣進) $800</option>
-                </select>
-                <label>信徒姓名</label>
+
+            <form onsubmit="handleDonationEmail(event)">
+                <label>捐贈金額 (新台幣 NT$)</label>
+                <input type="number" id="donationAmount" placeholder="請輸入金額 (隨喜功德)" min="100" required>
+
+                <label>信徒姓名 (祈福用)</label>
                 <input type="text" id="devoteeName" placeholder="請輸入真實姓名" required>
+
                 <div class="form-grid">
                     <div>
-                        <label>農曆出生年 (民國)</label>
+                        <label>農曆出生年 (祈福用)</label>
                         <select id="birthYear" onchange="calculateJiazi()" required><option value="" disabled selected>請選擇年份</option></select>
                         <div id="jiaziDisplay" class="jiazi-display">請選擇年份</div>
                     </div>
@@ -293,9 +292,11 @@
                         </select>
                     </div>
                 </div>
+
                 <label>聯絡電話 / 匯款後五碼</label>
                 <input type="text" id="contactInfo" placeholder="例：09xx-xxx-xxx / 帳號後五碼12345" required>
-                <button class="btn-action">確認並開啟 Email 傳送</button>
+
+                <button class="btn-action">確認並填寫 Email</button>
             </form>
         </div>
         <div style="text-align:center; margin-bottom:30px;"><a href="#" onclick="switchPage('home')" style="color:var(--wood-light)">← 返回首頁</a></div>
@@ -351,22 +352,27 @@
             document.getElementById('jiaziDisplay').style.color = "#8E0000";
         }
 
-        function handleLightEmail(e) {
+        function handleDonationEmail(e) {
             e.preventDefault();
+            const amount = document.getElementById('donationAmount').value;
             const name = document.getElementById('devoteeName').value;
-            const lampData = document.getElementById('lampType').value;
             const year = document.getElementById('birthYear').value;
             const jiazi = document.getElementById('jiaziDisplay').innerText;
             const time = document.getElementById('birthTime').value;
             const contact = document.getElementById('contactInfo').value;
 
-            const subject = encodeURIComponent(`【線上報名】${name}`);
+            const subject = encodeURIComponent(`【線上香油錢捐贈】${name}`);
             const body = encodeURIComponent(
-                `信徒姓名：${name}\n項目：${lampData}\n農曆生辰：民國${year}年 (${jiazi}) ${time}\n聯絡/匯款：${contact}\n\n(此信件由官網系統自動產生)`
+                `捐贈金額：NT$ ${amount}\n` +
+                `信徒姓名：${name}\n` +
+                `農曆生辰：民國${year}年 (${jiazi}) ${time}\n` +
+                `聯絡/匯款：${contact}\n\n` +
+                `(此信件由官網系統自動產生)`
             );
 
             showModal(`
                 <h3 style="color:#8E0000">準備寄出</h3>
+                <p>感謝您的發心捐贈！</p>
                 <p>資料已整理完畢，即將開啟您的郵件軟體。</p>
                 <button class="btn-action" onclick="sendMail('${subject}', '${body}')">前往寄信</button>
             `);
