@@ -5,13 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     
     <title>員林三清道祖太道宮 | 官方網站</title>
-    <meta name="description" content="員林三清道祖太道宮線上平台。提供線上參拜、香油錢捐贈、靈驗擲筊服務。道法自然，心誠則靈。">
-
+    <meta name="description" content="員林三清道祖太道宮線上平台。提供線上參拜、香油錢捐贈、靈驗擲筊服務。">
     <link rel="icon" href="god_2.jpg" type="image/jpeg">
-
-    <meta property="og:title" content="員林三清道祖太道宮 | 官方網站">
-    <meta property="og:description" content="線上參拜、香油錢捐贈、靈驗擲筊。歡迎十方善信線上祈福。">
-    <meta property="og:image" content="hero.jpg"> <meta property="og:url" content=""> <meta property="og:type" content="website">
+    <meta property="og:image" content="hero.jpg">
 
     <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;900&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
     
@@ -130,6 +126,7 @@
         input, select { width: 100%; padding: 12px; margin-bottom: 20px; border: 1px solid #ccc; border-radius: 6px; background: #fff; font-size: 1rem; }
         .jiazi-display { color: #d84315; font-weight: bold; font-size: 0.95rem; margin-top: -15px; margin-bottom: 15px; padding: 5px 10px; background: #FFF3E0; border-radius: 4px; display: inline-block; }
         .btn-action { width: 100%; padding: 15px; background: linear-gradient(to bottom, #c62828, #8e0000); color: white; border: 1px solid var(--temple-gold); border-radius: 50px; font-size: 1.2rem; cursor: pointer; transition: 0.3s; font-weight: bold; }
+        .btn-action:disabled { background: #999; cursor: not-allowed; }
 
         /* 擲筊 */
         .cast-area { text-align: center; padding: 10px 0; }
@@ -143,9 +140,11 @@
         .moon-block { width: 60px; height: 90px; background: #d32f2f; border-radius: 30px 30px 5px 5px; transition: 0.5s; box-shadow: 2px 2px 5px rgba(0,0,0,0.3);}
         .moon-block.flat { background: #deb887; transform: rotateX(180deg); } 
         
-        /* Modal */
+        /* Modal & Loader */
         #modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); display: none; align-items: center; justify-content: center; z-index: 2000; }
         .modal-content { background: #fff; padding: 30px; border-radius: 12px; width: 90%; max-width: 400px; text-align: center; border: 3px solid var(--temple-red); }
+        .spinner { border: 4px solid #f3f3f3; border-top: 4px solid var(--temple-red); border-radius: 50%; width: 30px; height: 30px; animation: spin 1s linear infinite; margin: 10px auto; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
 
         /* 社群按鈕 */
         .footer-section { text-align:center; padding:30px; background:var(--wood-dark); color:#aaa; font-size:0.8rem; }
@@ -266,25 +265,31 @@
             <div class="bank-info-card">
                 <h4>🏦 匯款帳號資訊</h4>
                 <p style="margin:5px 0">銀行代碼：<strong>822 (中國信託)</strong></p>
-                <div class="bank-number">1234-5678-9012</div> <p style="font-size:0.85rem; margin-top:10px; color:#d84315;">*請先完成匯款，按下送出將自動開啟 Email</p>
+                <div class="bank-number">1234-5678-9012</div> <p style="font-size:0.85rem; margin-top:10px; color:#d84315;">*請先完成匯款，按下送出系統將自動通知廟方</p>
             </div>
 
-            <form onsubmit="handleDonationEmail(event)">
+            <form id="donateForm" onsubmit="handleDonationSubmit(event)">
+                
+                <input type="hidden" name="_subject" value="【線上香油錢捐贈】新進通知">
+                <input type="hidden" name="_template" value="table">
+                <input type="hidden" name="_captcha" value="false">
+                <input type="hidden" name="歲次" id="hiddenJiazi">
+
                 <label>捐贈金額 (新台幣 NT$)</label>
-                <input type="number" id="donationAmount" placeholder="請輸入金額 (隨喜功德)" min="100" required>
+                <input type="number" name="捐贈金額" id="donationAmount" placeholder="請輸入金額 (隨喜功德)" min="100" required>
 
                 <label>信徒姓名 (祈福用)</label>
-                <input type="text" id="devoteeName" placeholder="請輸入真實姓名" required>
+                <input type="text" name="信徒姓名" id="devoteeName" placeholder="請輸入真實姓名" required>
 
                 <div class="form-grid">
                     <div>
                         <label>農曆出生年 (祈福用)</label>
-                        <select id="birthYear" onchange="calculateJiazi()" required><option value="" disabled selected>請選擇年份</option></select>
+                        <select name="出生年份" id="birthYear" onchange="calculateJiazi()" required><option value="" disabled selected>請選擇年份</option></select>
                         <div id="jiaziDisplay" class="jiazi-display">請選擇年份</div>
                     </div>
                     <div>
                         <label>出生時辰 (八字)</label>
-                        <select id="birthTime" required>
+                        <select name="出生時辰" id="birthTime" required>
                             <option value="吉時">吉時 (不詳)</option>
                             <option value="子時">子時 (23:00-01:00)</option>
                             <option value="丑時">丑時 (01:00-03:00)</option>
@@ -303,9 +308,9 @@
                 </div>
 
                 <label>聯絡電話 / 匯款後五碼</label>
-                <input type="text" id="contactInfo" placeholder="例：09xx-xxx-xxx / 帳號後五碼12345" required>
+                <input type="text" name="聯絡或匯款備註" id="contactInfo" placeholder="例：09xx-xxx-xxx / 帳號後五碼12345" required>
 
-                <button class="btn-action">確認並填寫 Email</button>
+                <button class="btn-action" id="donateBtn">確認送出資料</button>
             </form>
         </div>
         <div style="text-align:center; margin-bottom:30px;"><a href="#" onclick="switchPage('home')" style="color:var(--wood-light)">← 返回首頁</a></div>
@@ -359,39 +364,52 @@
             const resultText = `歲次：${tiangan[stemIndex]}${dizhi[branchIndex]}年 (屬${zodiac[branchIndex]})`;
             document.getElementById('jiaziDisplay').innerText = resultText;
             document.getElementById('jiaziDisplay').style.color = "#8E0000";
+            // 更新隱藏欄位，讓 FormSubmit 抓得到
+            document.getElementById('hiddenJiazi').value = resultText;
         }
 
-        function handleDonationEmail(e) {
+        // === 修改後的發信邏輯 (AJAX to FormSubmit) ===
+        function handleDonationSubmit(e) {
             e.preventDefault();
-            const amount = document.getElementById('donationAmount').value;
-            const name = document.getElementById('devoteeName').value;
-            const year = document.getElementById('birthYear').value;
-            const jiazi = document.getElementById('jiaziDisplay').innerText;
-            const time = document.getElementById('birthTime').value;
-            const contact = document.getElementById('contactInfo').value;
+            const btn = document.getElementById('donateBtn');
+            btn.disabled = true;
+            btn.innerText = "資料傳送中...";
 
-            const subject = encodeURIComponent(`【線上香油錢捐贈】${name}`);
-            const body = encodeURIComponent(
-                `捐贈金額：NT$ ${amount}\n` +
-                `信徒姓名：${name}\n` +
-                `農曆生辰：民國${year}年 (${jiazi}) ${time}\n` +
-                `聯絡/匯款：${contact}\n\n` +
-                `(此信件由官網系統自動產生)`
-            );
+            // 顯示處理中彈窗
+            showModal(`<h3>傳送資料中...</h3><div class="spinner"></div><p>請稍候，勿關閉視窗</p>`);
 
-            showModal(`
-                <h3 style="color:#8E0000">準備寄出</h3>
-                <p>感謝您的發心捐贈！</p>
-                <p>資料已整理完畢，即將開啟您的郵件軟體。</p>
-                <button class="btn-action" onclick="sendMail('${subject}', '${body}')">前往寄信</button>
-            `);
+            const form = document.getElementById('donateForm');
+            const formData = new FormData(form);
+
+            // 使用 Fetch API 發送到 FormSubmit
+            fetch("https://formsubmit.co/ajax/adobeyou2023@gmail.com", {
+                method: "POST",
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                showModal(`
+                    <h1 style="color:#8E0000">✅</h1>
+                    <h3>功德無量</h3>
+                    <p>您的捐贈資料已成功送出！</p>
+                    <p>廟方人員收到後將盡快為您辦理。</p>
+                    <button class="btn-action" onclick="closeModal(); document.getElementById('donateForm').reset();">關閉</button>
+                `);
+                btn.disabled = false;
+                btn.innerText = "確認送出資料";
+            })
+            .catch(error => {
+                showModal(`
+                    <h3 style="color:red">❌ 傳送失敗</h3>
+                    <p>網路連線異常，請稍後再試。</p>
+                    <button class="btn-action" onclick="closeModal()">關閉</button>
+                `);
+                btn.disabled = false;
+                btn.innerText = "確認送出資料";
+            });
         }
 
-        function sendMail(subject, body) {
-            closeModal();
-            window.location.href = `mailto:adobeyou2023@gmail.com?subject=${subject}&body=${body}`;
-        }
-
+        // 神像圖片設定
         const burners = [
             { name: "天公爐", desc: "恭請 玉皇大天尊", img: "god_1.jpg" },
             { name: "主爐", desc: "恭請 三清道祖", img: "god_2.jpg" },
